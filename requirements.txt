@@ -1,0 +1,8 @@
+# Runtime dependencies (all CPU, no network access needed at runtime).
+# Installed offline from vendor/wheels: see scripts/install_deps.py
+starlette>=0.40,<2       # web framework (API + static UI)
+uvicorn>=0.30            # ASGI server
+python-multipart>=0.0.9  # file uploads
+numpy>=1.26              # vector search
+onnxruntime>=1.18        # runs the bundled embedding model
+pypdf>=4.0               # PDF text extraction (pure Python)

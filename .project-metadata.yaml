@@ -1,0 +1,48 @@
+# Cloudera AI Accelerator for ML Projects (AMP) definition.
+# Fully offline: Python wheels are in vendor/wheels, the embedding model in models/,
+# and the UI is pre-built in frontend/out. Only the chat model endpoint is external.
+name: Chat with Docs (CPU)
+description: >-
+  Upload documents, choose a chunking strategy, and chat with them. Built-in
+  vector store and CPU embedding model; bring any OpenAI-compatible model endpoint.
+author: Chat with Docs POC
+specification_version: 1.0
+prototype_version: 1.0
+date: "2026-11-26"
+
+environment_variables:
+  LLM_BASE_URL:
+    default: ""
+    description: "Default OpenAI-compatible base URL (e.g. a Cloudera AI Inference endpoint's /v1 URL)."
+  LLM_MODEL:
+    default: ""
+    description: "Default model name."
+  LLM_API_KEY:
+    default: ""
+    description: "Optional API key/token. If empty, users enter it in the app (stored in their browser)."
+
+runtimes:
+  - editor: PBJ Workbench
+    kernel: Python 3.11
+    edition: Standard
+
+tasks:
+  - type: run_session
+    name: Install dependencies (offline)
+    script: scripts/install_deps.py
+    short_summary: Install Python packages from vendor/wheels
+    kernel: python3
+    cpu: 1
+    memory: 2
+
+  - type: start_application
+    name: Chat with Docs
+    subdomain: chatdocs
+    script: launch_app.py
+    short_summary: Start the Chat with Docs application
+    long_summary: Web UI for uploading documents and chatting with them, with cited sources.
+    kernel: python3
+    cpu: 2
+    memory: 4
+    environment_variables:
+      TASK_TYPE: START_APPLICATION

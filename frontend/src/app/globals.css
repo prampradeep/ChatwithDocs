@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100;
+}
+
+/* Thin, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(161 161 170 / 0.35) transparent;
+}
+
+/* Markdown answer styling (instead of a typography plugin) */
+.md {
+  @apply text-[15px] leading-[1.7] text-zinc-800 dark:text-zinc-200;
+}
+.md > * + * {
+  @apply mt-3;
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  @apply mt-5 font-semibold text-zinc-900 dark:text-zinc-50;
+}
+.md h1 {
+  @apply text-xl;
+}
+.md h2 {
+  @apply text-lg;
+}
+.md h3 {
+  @apply text-base;
+}
+.md ul {
+  @apply list-disc space-y-1 pl-5;
+}
+.md ol {
+  @apply list-decimal space-y-1 pl-5;
+}
+.md li > p {
+  @apply m-0;
+}
+.md a:not(.cite) {
+  @apply text-indigo-600 underline underline-offset-2 dark:text-indigo-400;
+}
+.md strong {
+  @apply font-semibold text-zinc-900 dark:text-zinc-50;
+}
+.md blockquote {
+  @apply border-l-2 border-zinc-300 pl-4 text-zinc-600 dark:border-zinc-700 dark:text-zinc-400;
+}
+.md :not(pre) > code {
+  @apply rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[13px] dark:bg-zinc-800;
+}
+.md pre {
+  @apply overflow-x-auto rounded-xl bg-zinc-900 p-4 text-[13px] leading-relaxed dark:bg-black/60;
+}
+.md pre code.hljs {
+  @apply bg-transparent p-0;
+}
+.md table {
+  @apply w-full border-collapse text-sm;
+}
+.md th,
+.md td {
+  @apply border border-zinc-200 px-3 py-1.5 text-left dark:border-zinc-800;
+}
+.md th {
+  @apply bg-zinc-50 font-medium dark:bg-zinc-900;
+}
+.md hr {
+  @apply border-zinc-200 dark:border-zinc-800;
+}
+
+/* Streaming caret */
+.caret .md > :last-child::after {
+  content: "";
+  @apply ml-0.5 inline-block h-4 w-1.5 translate-y-0.5 animate-pulse rounded-sm bg-indigo-500;
+}
